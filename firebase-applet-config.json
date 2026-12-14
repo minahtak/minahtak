@@ -1,12 +1,10 @@
 {
-  "projectId": "igneous-theme-gxjsq",
-  "appId": "1:89812053299:web:8808f1b064691c68456246",
-  "apiKey": "AIzaSyBXXW-LbUhe96f12m9beeVkvkJIysxjqaI",
-  "authDomain": "igneous-theme-gxjsq.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-a4686088-421f-4bfc-9d3f-e69588d600ed",
-  "storageBucket": "igneous-theme-gxjsq.firebasestorage.app",
-  "messagingSenderId": "89812053299",
-  "measurementId": "",
-  "oAuthClientId": "89812053299-1h3l49jgmg9nn2u3m7d2sv72b8tigolc.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "projectId": "minahtak-81317",
+  "appId": "1:511243733725:web:a742d8e4089df9c5ed6934",
+  "apiKey": "AIzaSyC728DA2sLM4CsFQ_zTBIbWWzhVYgK5nRg",
+  "authDomain": "minahtak-81317.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "minahtak-81317.firebasestorage.app",
+  "messagingSenderId": "511243733725",
+  "measurementId": "G-MYF3S5GCF6"
 }

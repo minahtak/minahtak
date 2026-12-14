@@ -21,11 +21,11 @@ interface HomeViewProps {
   onSelectTravel: (log: TravelLog) => void;
 }
 
-const LEGACY_HEADLINE = '다녀온 나라들 기록하고, 내 멋대로 채우는 공간';
+const LEGACY_HEADLINE = '';
 const LEGACY_SUBHEADLINE =
-  '히브리대 경제·경영학과 1학년. 여행 가서 찍은 사진이랑 일기, 이것저것 해본 이력들, 재밌게 본 책·영화 모아두는 개인 홈페이지.';
+  '';
 const NEXT_SUBHEADLINE =
-  '히브리대학교에서 경제학과 경영학을 전공하고 있습니다.\n여행 사진과 일기, 그동안 만든 프로젝트와 책·영화 감상을 기록합니다.';
+  '';
 
 export function HomeView({
   profile,
