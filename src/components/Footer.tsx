@@ -23,7 +23,7 @@ export function Footer({ profile, isAdmin, onNavigate }: FooterProps) {
             {profile.brandName}
           </p>
           <p className="text-sm text-[#52565E]">
-            {profile.ownerName} · {profile.university}
+            미나의 다이어리{/*{profile.university}*/}
           </p>
           <p className="text-xs text-[#6B6F76]">
             © {new Date().getFullYear()} {profile.brandName}

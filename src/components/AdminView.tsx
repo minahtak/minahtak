@@ -116,7 +116,7 @@ export function AdminView({
               <BrushHighlight tone="yellow">관리자 로그인</BrushHighlight>
             </h1>
             <p className="text-sm sm:text-base text-[#52565E] leading-relaxed">
-              관리자 계정(<span className="font-mono-tabular text-[#111111]">{ADMIN_EMAIL}</span>)으로 Google 로그인하면 각 페이지에서 바로 글을 작성·수정·삭제할 수 있습니다.
+              로그인 할래말래할래말래
             </p>
           </div>
 
@@ -136,7 +136,7 @@ export function AdminView({
             className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-bold text-white accent-bg accent-bg-hover border-2 border-[#111111] rounded-xl shadow-[3px_3px_0_#111111] transition-colors cursor-pointer disabled:opacity-50"
           >
             <LogIn className="w-4 h-4" />
-            <span>{busy ? '로그인 연결 중...' : 'Google 계정으로 로그인'}</span>
+            <span>{busy ? '로그인 연결 중...' : '로그인'}</span>
           </button>
         </div>
       </div>

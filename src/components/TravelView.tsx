@@ -195,7 +195,7 @@ export function TravelView({
             className="inline-flex items-center gap-2 px-3.5 py-2 text-sm text-[#111111] bg-white border-2 border-[#111111] rounded-lg shadow-[2px_2px_0_#111111] hover:bg-[#FEF08A] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>여행 지도로 돌아가기</span>
+            <span>돌아가기</span>
           </button>
 
           {isAdmin && (
@@ -529,7 +529,7 @@ export function TravelView({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
           <h1 className="font-display text-3xl sm:text-4xl text-[#111111]">
-            <BrushHighlight tone="yellow">다녀온 나라들 지도 &amp; 일기</BrushHighlight>
+            <BrushHighlight tone="yellow">다녀온 나라들</BrushHighlight>
           </h1>
         </div>
 

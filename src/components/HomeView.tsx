@@ -58,11 +58,11 @@ export function HomeView({
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex flex-wrap items-center gap-2 text-sm font-medium text-[#3A3D42]">
               <ClickMeStarburst label="HELLO!" />
-              <span className="font-semibold text-[#111111]">{profile.ownerName}</span>
-              <span aria-hidden="true">·</span>
-              <span>{profile.university}</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-semibold text-[#111111]">Developer</span>
+              <span className="font-semibold text-[#111111]">{/*{profile.ownerName}*/}</span>
+              <span aria-hidden="true"></span>
+              <span></span>
+              <span aria-hidden="true"></span>
+              <span className="font-semibold text-[#111111]"></span>
             </div>
 
             <div className="space-y-3">
@@ -79,13 +79,15 @@ export function HomeView({
               </div>
               {customTagline && (
                 <p className="text-lg sm:text-xl font-bold text-[#111111] pt-2 leading-snug text-balance">
-                  {customTagline}
+                 {/*  {customTagline}*/}
                 </p>
               )}
             </div>
 
             <p className="text-base sm:text-[17px] text-[#4B5058] leading-relaxed max-w-xl whitespace-pre-line">
-              {displaySubcopy}
+              {/* {displaySubcopy}*/}
+               이것저것 정리와 기록들<br></br>
+              {/*내가 보려고 만듬 ㅎㅎ*/}
             </p>
 
             {/* mmm.page-inspired Chunky Buttons */}
@@ -95,7 +97,7 @@ export function HomeView({
                 onClick={() => onNavigate('travel')}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-bold text-white accent-bg accent-bg-hover border-2 border-[#111111] rounded-xl shadow-[4px_4px_0_#111111] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#111111] transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>여행 지도 &amp; 일기 →</span>
+                <span>여행 기록 →</span>
               </button>
 
               <button
@@ -103,7 +105,7 @@ export function HomeView({
                 onClick={() => onNavigate('career')}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-bold text-[#111111] bg-[#6EE7B7] hover:bg-[#34D399] border-2 border-[#111111] rounded-xl shadow-[4px_4px_0_#111111] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#111111] transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <span>이력 보기 →</span>
+                <span>활동 기록 →</span>
               </button>
             </div>
           </div>
@@ -181,7 +183,7 @@ export function HomeView({
               <DoodleArrow className="w-10 h-7 hidden sm:block" />
             </div>
             <p className="text-sm sm:text-base text-[#4B5058]">
-              지금까지 <span className="font-mono-tabular font-bold text-[#111111]">{uniqueCountries.size}개국</span> 기록이 올라와 있어요. 지도 위 핀을 누르면 사진이랑 일기를 바로 읽을 수 있습니다.
+              지금까지 <span className="font-mono-tabular font-bold text-[#111111]">{uniqueCountries.size}개국</span> 나라를 기록했어요. 지도 위 핀을 누르면 사진이랑 일기를 바로 읽을 수 있답니다.
             </p>
           </div>
 

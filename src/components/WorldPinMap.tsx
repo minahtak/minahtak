@@ -138,7 +138,7 @@ export function WorldPinMap({ logs, onSelectLog }: WorldPinMapProps) {
       <div className="px-4 sm:px-6 py-3.5 border-b-2 border-[#111111] bg-[#FFFDF7] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#111111]">
           <MapPin className="w-4 h-4 accent-text" />
-          <span>지도 위 핀을 누르면 여행 글이 열려요</span>
+          <span>지도 위 핀을 눌러보세요</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">

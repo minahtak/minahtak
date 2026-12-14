@@ -329,7 +329,7 @@ export function CareerView({
           }`}
         >
           <Globe className="w-4 h-4" />
-          <span>포트폴리오 ({portfolioProjects.length})</span>
+          <span>포트폴리오</span>
         </button>
 
         <button
@@ -345,7 +345,7 @@ export function CareerView({
           }`}
         >
           <Briefcase className="w-4 h-4" />
-          <span>이력 ({chronologicalEntries.length})</span>
+          <span>이력</span>
         </button>
       </div>
 

@@ -73,13 +73,13 @@ export const ACCENT_PRESETS: AccentPreset[] = [
 
 export const DEFAULT_SITE_PROFILE: SiteProfile = {
   brandName: 'Minah',
-  ownerName: '탁민아 · Minah Tak',
+  ownerName: '',
   headline: '미나의 다이어리',
   subheadline:
-    '히브리대학교에서 경제학과 경영학을 전공하고 있습니다.\n여행 사진과 일기, 그동안 만든 프로젝트와 책·영화 감상을 기록합니다.',
+    '',
   aboutBio:
-    '예루살렘에서 학교 다니면서 틈만 나면 주변 나라랑 유럽 돌아다니고 있어요. 이스라엘 한인회랑 한인학생회 임원도 하고, Spring으로 첫 웹 프로젝트도 만들어보고, 유튜브 영상 하나로 200만 뷰도 찍어보고, 한국에서는 서브웨이랑 카페 알바도 열심히 했습니다.',
-  university: '히브리대학교(HUJI) 경제·경영학과 1학년',
+    '',
+  university: '',
   location: 'Jerusalem, Israel · Seoul, South Korea',
   accentColor: '#6D28D9',
   youtubeUrl: 'https://www.youtube.com',
