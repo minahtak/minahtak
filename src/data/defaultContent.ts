@@ -72,7 +72,7 @@ export const ACCENT_PRESETS: AccentPreset[] = [
 ];
 
 export const DEFAULT_SITE_PROFILE: SiteProfile = {
-  brandName: 'Minahtak.com',
+  brandName: 'Minah',
   ownerName: '탁민아 · Minah Tak',
   headline: '미나의 다이어리',
   subheadline:
