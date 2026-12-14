@@ -1,0 +1,214 @@
+{
+  "entities": {
+    "TravelLog": {
+      "title": "TravelLog",
+      "description": "A travel diary entry and photo log for a visited country or city.",
+      "type": "object",
+      "properties": {
+        "country": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "countryKo": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "continent": {
+          "type": "string",
+          "enum": ["Middle East", "Europe", "Asia", "Americas", "Oceania", "Africa"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "excerpt": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "visitedAt": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "moodTag": { "type": "string", "maxLength": 60 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "galleryImages": { "type": "array", "description": "Up to 6 gallery photo URLs" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "country",
+        "countryKo",
+        "city",
+        "continent",
+        "title",
+        "excerpt",
+        "content",
+        "visitedAt",
+        "moodTag",
+        "coverImage",
+        "galleryImages",
+        "featured",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CultureItem": {
+      "title": "CultureItem",
+      "description": "A book or movie review and personal reflection.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["book", "movie"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "creator": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "releaseYear": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "genre": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "rating": { "type": "number" },
+        "quote": { "type": "string", "maxLength": 300 },
+        "review": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "consumedAt": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "type",
+        "title",
+        "creator",
+        "releaseYear",
+        "genre",
+        "rating",
+        "quote",
+        "review",
+        "consumedAt",
+        "coverImage",
+        "featured",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CareerEntry": {
+      "title": "CareerEntry",
+      "description": "A resume, leadership, project, creator milestone, or part-time work entry.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["education", "leadership", "project", "youtube", "work"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "period": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "metric": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "details": { "type": "string", "maxLength": 4000 },
+        "linkUrl": { "type": "string", "maxLength": 500 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "published": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "category",
+        "title",
+        "organization",
+        "role",
+        "period",
+        "metric",
+        "summary",
+        "details",
+        "linkUrl",
+        "coverImage",
+        "sortOrder",
+        "published",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteProfile": {
+      "title": "SiteProfile",
+      "description": "Public site profile settings, bio, and chosen accent color for Minahtak.com.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "subheadline": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "aboutBio": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "university": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "blogUrl": { "type": "string", "maxLength": 300 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "ownerName",
+        "headline",
+        "subheadline",
+        "aboutBio",
+        "university",
+        "location",
+        "accentColor",
+        "youtubeUrl",
+        "blogUrl",
+        "githubUrl",
+        "instagramUrl",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin UID registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "addedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Write-once compressed image asset uploaded directly from phone or desktop.",
+      "type": "object",
+      "properties": {
+        "dataUrl": { "type": "string", "minLength": 20, "maxLength": 350000 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dataUrl", "mimeType", "authorUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/travelLogs/{logId}": {
+      "schema": { "$ref": "#/entities/TravelLog" },
+      "description": "Publicly readable published travel logs; all writes restricted to verified Admin."
+    },
+    "/cultureItems/{itemId}": {
+      "schema": { "$ref": "#/entities/CultureItem" },
+      "description": "Publicly readable published book and movie reflections; all writes restricted to verified Admin."
+    },
+    "/careerEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/CareerEntry" },
+      "description": "Publicly readable published resume, leadership, project, and creator items; all writes restricted to verified Admin."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteProfile" },
+      "description": "Site-wide profile configuration at document ID 'profile'."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry readable and writable only by verified admins."
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Write-once uploaded image assets individually readable by ID; creation and deletion restricted to verified Admin."
+    }
+  }
+}

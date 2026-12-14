@@ -1,0 +1,280 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == '06takmin@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTravelLog(data) {
+      return data.keys().hasAll([
+        'country', 'countryKo', 'city', 'continent', 'title', 'excerpt',
+        'content', 'visitedAt', 'moodTag', 'coverImage', 'galleryImages',
+        'featured', 'published', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'country', 'countryKo', 'city', 'continent', 'title', 'excerpt',
+        'content', 'visitedAt', 'moodTag', 'coverImage', 'galleryImages',
+        'featured', 'published', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.country is string && data.country.size() >= 1 && data.country.size() <= 80 &&
+      data.countryKo is string && data.countryKo.size() >= 1 && data.countryKo.size() <= 80 &&
+      data.city is string && data.city.size() >= 1 && data.city.size() <= 100 &&
+      data.continent in ['Middle East', 'Europe', 'Asia', 'Americas', 'Oceania', 'Africa'] &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      data.excerpt is string && data.excerpt.size() >= 1 && data.excerpt.size() <= 400 &&
+      data.content is string && data.content.size() >= 1 && data.content.size() <= 10000 &&
+      data.visitedAt is string && data.visitedAt.size() >= 4 && data.visitedAt.size() <= 32 &&
+      data.moodTag is string && data.moodTag.size() <= 60 &&
+      data.coverImage is string && data.coverImage.size() <= 500 &&
+      data.galleryImages is list && data.galleryImages.size() <= 6 &&
+      (data.galleryImages.size() == 0 || (data.galleryImages[0] is string && data.galleryImages[0].size() <= 500)) &&
+      data.featured is bool &&
+      data.published is bool &&
+      data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCultureItem(data) {
+      return data.keys().hasAll([
+        'type', 'title', 'creator', 'releaseYear', 'genre', 'rating',
+        'quote', 'review', 'consumedAt', 'coverImage', 'featured',
+        'published', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'type', 'title', 'creator', 'releaseYear', 'genre', 'rating',
+        'quote', 'review', 'consumedAt', 'coverImage', 'featured',
+        'published', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.type in ['book', 'movie'] &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      data.creator is string && data.creator.size() >= 1 && data.creator.size() <= 120 &&
+      data.releaseYear is string && data.releaseYear.size() >= 2 && data.releaseYear.size() <= 16 &&
+      data.genre is string && data.genre.size() >= 1 && data.genre.size() <= 60 &&
+      (data.rating is int || data.rating is float) && data.rating >= 1 && data.rating <= 5 &&
+      data.quote is string && data.quote.size() <= 300 &&
+      data.review is string && data.review.size() >= 1 && data.review.size() <= 5000 &&
+      data.consumedAt is string && data.consumedAt.size() >= 4 && data.consumedAt.size() <= 32 &&
+      data.coverImage is string && data.coverImage.size() <= 500 &&
+      data.featured is bool &&
+      data.published is bool &&
+      data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCareerEntry(data) {
+      return data.keys().hasAll([
+        'category', 'title', 'organization', 'role', 'period', 'metric',
+        'summary', 'details', 'linkUrl', 'coverImage', 'sortOrder',
+        'published', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'category', 'title', 'organization', 'role', 'period', 'metric',
+        'summary', 'details', 'linkUrl', 'coverImage', 'sortOrder',
+        'published', 'authorUid', 'createdAt', 'updatedAt'
+      ]) &&
+      data.category in ['education', 'leadership', 'project', 'youtube', 'work'] &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      data.organization is string && data.organization.size() >= 1 && data.organization.size() <= 140 &&
+      data.role is string && data.role.size() >= 1 && data.role.size() <= 120 &&
+      data.period is string && data.period.size() >= 1 && data.period.size() <= 60 &&
+      data.metric is string && data.metric.size() <= 80 &&
+      data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400 &&
+      data.details is string && data.details.size() <= 4000 &&
+      data.linkUrl is string && data.linkUrl.size() <= 500 &&
+      data.coverImage is string && data.coverImage.size() <= 500 &&
+      (data.sortOrder is int || data.sortOrder is float) && data.sortOrder >= 0 && data.sortOrder <= 9999 &&
+      data.published is bool &&
+      data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidSiteProfile(data) {
+      return data.keys().hasAll([
+        'brandName', 'ownerName', 'headline', 'subheadline', 'aboutBio',
+        'university', 'location', 'accentColor', 'youtubeUrl', 'blogUrl',
+        'githubUrl', 'instagramUrl', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'brandName', 'ownerName', 'headline', 'subheadline', 'aboutBio',
+        'university', 'location', 'accentColor', 'youtubeUrl', 'blogUrl',
+        'githubUrl', 'instagramUrl', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 60 &&
+      data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 60 &&
+      data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 200 &&
+      data.subheadline is string && data.subheadline.size() >= 1 && data.subheadline.size() <= 400 &&
+      data.aboutBio is string && data.aboutBio.size() >= 1 && data.aboutBio.size() <= 2000 &&
+      data.university is string && data.university.size() >= 1 && data.university.size() <= 140 &&
+      data.location is string && data.location.size() >= 1 && data.location.size() <= 100 &&
+      data.accentColor is string && data.accentColor.matches('^#[0-9A-Fa-f]{6}$') &&
+      data.youtubeUrl is string && data.youtubeUrl.size() <= 300 &&
+      data.blogUrl is string && data.blogUrl.size() <= 300 &&
+      data.githubUrl is string && data.githubUrl.size() <= 300 &&
+      data.instagramUrl is string && data.instagramUrl.size() <= 300 &&
+      data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128 &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidMediaAsset(data) {
+      return data.keys().hasAll(['dataUrl', 'mimeType', 'authorUid', 'createdAt']) &&
+      data.keys().hasOnly(['dataUrl', 'mimeType', 'authorUid', 'createdAt']) &&
+      data.dataUrl is string &&
+      data.dataUrl.size() >= 20 &&
+      data.dataUrl.size() <= 350000 &&
+      data.dataUrl.matches('^data:image/(jpeg|png|webp);base64,.*$') &&
+      data.mimeType in ['image/jpeg', 'image/png', 'image/webp'] &&
+      data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+      data.createdAt is timestamp;
+    }
+
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    match /travelLogs/{logId} {
+      allow get: if isValidId(logId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(logId)
+        && isValidTravelLog(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(logId)
+        && isValidTravelLog(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'country', 'countryKo', 'city', 'continent', 'title', 'excerpt',
+          'content', 'visitedAt', 'moodTag', 'coverImage', 'galleryImages',
+          'featured', 'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(logId);
+    }
+
+    match /cultureItems/{itemId} {
+      allow get: if isValidId(itemId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(itemId)
+        && isValidCultureItem(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(itemId)
+        && isValidCultureItem(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'type', 'title', 'creator', 'releaseYear', 'genre', 'rating',
+          'quote', 'review', 'consumedAt', 'coverImage', 'featured',
+          'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    match /careerEntries/{entryId} {
+      allow get: if isValidId(entryId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(entryId)
+        && isValidCareerEntry(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(entryId)
+        && isValidCareerEntry(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'category', 'title', 'organization', 'role', 'period', 'metric',
+          'summary', 'details', 'linkUrl', 'coverImage', 'sortOrder',
+          'published', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'profile';
+      allow list: if false;
+      allow create: if isAdmin()
+        && settingId == 'profile'
+        && isValidSiteProfile(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && settingId == 'profile'
+        && isValidSiteProfile(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandName', 'ownerName', 'headline', 'subheadline', 'aboutBio',
+          'university', 'location', 'accentColor', 'youtubeUrl', 'blogUrl',
+          'githubUrl', 'instagramUrl', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isAdmin() && isValidId(adminUid);
+      allow list: if false;
+      allow create: if isAdmin()
+        && isValidId(adminUid)
+        && incoming().keys().hasAll(['uid', 'addedAt'])
+        && incoming().keys().hasOnly(['uid', 'addedAt'])
+        && incoming().uid == adminUid
+        && incoming().addedAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminUid) && adminUid != request.auth.uid;
+    }
+
+    match /mediaAssets/{assetId} {
+      allow get: if isValidId(assetId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(assetId)
+        && isValidMediaAsset(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(assetId);
+    }
+  }
+}
